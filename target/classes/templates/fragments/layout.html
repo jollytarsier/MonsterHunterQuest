@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">MHW Quests</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar">
+    <div class="container navbar-inner">
+        <a th:href="@{/}" class="navbar-brand">
+            <span class="brand-icon">⚔</span>
+            MHW Quests
+        </a>
+        <ul class="navbar-nav">
+            <li><a th:href="@{/monsters}">Monsters</a></li>
+            <li><a th:href="@{/history}">History</a></li>
+        </ul>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="footer">
+    <div class="container">
+        Data from <a href="https://mhworld.kiranico.com" target="_blank">kiranico.com</a>
+    </div>
+</footer>
+
+<div th:fragment="scripts">
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+    <div class="toast-container" id="toast-container"></div>
+    <script th:src="@{/js/app.js}"></script>
+</div>
+
+</body>
+</html>

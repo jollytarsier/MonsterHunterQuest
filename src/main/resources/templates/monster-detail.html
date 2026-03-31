@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Monster — MHW Quests')}"></head>
+<body class="page-wrapper">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="container">
+
+        <a th:href="@{/monsters}" class="btn btn-ghost" style="margin-bottom:1.5rem; display:inline-flex;">
+            ← Back
+        </a>
+
+        <div class="detail-header">
+            <img th:if="${monster.iconUrl != null and !monster.iconUrl.isEmpty()}"
+                 th:src="${monster.iconUrl}"
+                 th:alt="${monster.name}">
+            <div class="detail-header-info">
+                <h1 class="detail-title" th:text="${monster.name}">Name</h1>
+                <p class="detail-description"
+                   th:if="${monster.description != null and !monster.description.isEmpty()}"
+                   th:text="${monster.description}">Description</p>
+                <div class="monster-elements"
+                     th:if="${monster.elementWeaknesses != null and !monster.elementWeaknesses.isEmpty()}">
+                    <th:block th:each="entry : ${#strings.arraySplit(monster.elementWeaknesses, ',')}">
+                        <th:block th:with="parts=${#strings.arraySplit(entry, ':')}">
+                            <span th:class="'el-badge el-' + ${parts[0]}"
+                                  th:text="${parts[0]} + ' ' + ${parts[1]}">el</span>
+                        </th:block>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-stats"
+             th:if="${monster.baseHp != null or (monster.sizeSmall != null and !monster.sizeSmall.isEmpty())}">
+            <div class="stat-block" th:if="${monster.baseHp != null}">
+                <div class="stat-label">Base HP</div>
+                <div class="stat-value"
+                     th:text="${#numbers.formatInteger(monster.baseHp, 1, 'COMMA')}">0</div>
+            </div>
+            <div class="stat-block"
+                 th:if="${monster.sizeSmall != null and !monster.sizeSmall.isEmpty()}">
+                <div class="stat-label">Smallest</div>
+                <div class="stat-value" th:text="${monster.sizeSmall} + ' cm'">—</div>
+            </div>
+            <div class="stat-block"
+                 th:if="${monster.sizeLarge != null and !monster.sizeLarge.isEmpty()}">
+                <div class="stat-label">Large Crown</div>
+                <div class="stat-value" th:text="${monster.sizeLarge} + ' cm'">—</div>
+            </div>
+            <div class="stat-block"
+                 th:if="${monster.sizeKing != null and !monster.sizeKing.isEmpty()}">
+                <div class="stat-label">King Crown</div>
+                <div class="stat-value" th:text="${monster.sizeKing} + ' cm'">—</div>
+            </div>
+        </div>
+
+        <p class="section-heading">Quests</p>
+
+        <div th:if="${monster.quests != null and !monster.quests.isEmpty()}"
+             class="quest-table-wrap">
+            <table class="quest-table">
+                <thead>
+                <tr>
+                    <th>Quest</th>
+                    <th>Stars</th>
+                    <th>Location</th>
+                    <th>Objective</th>
+                    <th>HP</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="q : ${monster.quests}">
+                    <td>
+                        <a th:href="'https://mhworld.kiranico.com/en/quests/' + ${q.questSlug}"
+                           target="_blank"
+                           th:text="${q.questName}">Quest Name</a>
+                    </td>
+                    <td><span class="quest-stars" th:text="${q.stars}">★</span></td>
+                    <td class="muted" th:text="${q.location}">Location</td>
+                    <td class="muted" th:text="${q.objective}">Objective</td>
+                    <td>
+                            <span class="quest-hp"
+                                  th:text="${q.health != null} ? ${#numbers.formatInteger(q.health, 1, 'COMMA')} : '—'">
+                            </span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${monster.quests == null or monster.quests.isEmpty()}" class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>No quests found for this monster.</p>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+</body>
+</html>

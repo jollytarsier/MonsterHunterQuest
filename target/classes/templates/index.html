@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('MHW Quests')}"></head>
+<body class="page-wrapper">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="container">
+
+        <div class="page-header">
+            <h1 class="page-title">Monster Hunter World</h1>
+            <p class="page-subtitle">Browse monsters and discover which quests they appear in.</p>
+        </div>
+
+        <form id="search-form" th:action="@{/monsters}" method="get" class="search-wrap">
+            <input id="search-input"
+                   class="search-input"
+                   type="text"
+                   name="q"
+                   placeholder="Search monsters...">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a th:href="@{/monsters}" class="btn btn-ghost">Browse all</a>
+        </form>
+
+        <div th:if="${searchHistory != null and !searchHistory.isEmpty()}">
+            <p class="section-heading">Recent searches</p>
+            <div class="history-list">
+                <div th:each="item : ${searchHistory}" class="history-item">
+                    <span class="history-query"
+                          th:text="${item.query}"
+                          th:data-search-query="${item.query}">query</span>
+                    <div class="history-meta">
+                        <span class="history-count"
+                              th:text="${item.resultsCount} + ' results'">0 results</span>
+                        <span class="history-time"
+                              th:data-timestamp="${item.searchedAt}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${searchHistory == null or searchHistory.isEmpty()}" class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <p>No searches yet. Start by browsing monsters.</p>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+</body>
+</html>

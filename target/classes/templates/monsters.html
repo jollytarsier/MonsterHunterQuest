@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Monsters — MHW Quests')}"></head>
+<body class="page-wrapper">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="container">
+
+        <div class="page-header">
+            <h1 class="page-title">Monsters</h1>
+            <p class="page-subtitle">Click a monster to see its quests and stats.</p>
+        </div>
+
+        <form id="search-form" th:action="@{/monsters}" method="get" class="search-wrap">
+            <input id="search-input"
+                   class="search-input"
+                   type="text"
+                   name="q"
+                   th:value="${query}"
+                   placeholder="Search by name...">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a th:if="${query != null}" th:href="@{/monsters}" class="btn btn-ghost">Clear</a>
+            <button id="refresh-btn" type="button" class="btn btn-ghost">↻ Refresh</button>
+        </form>
+
+        <div class="results-bar">
+            <span th:if="${query != null}"
+                  th:text="'Results for &quot;' + ${query} + '&quot;: ' + ${monsters.size()}"></span>
+            <span th:if="${query == null}"
+                  th:text="${monsters.size()} + ' monsters'"></span>
+        </div>
+
+        <div th:if="${!monsters.isEmpty()}" class="monster-grid">
+            <a th:each="m : ${monsters}"
+               th:href="@{'/monsters/' + ${m.slug}}"
+               class="monster-card">
+                <img th:if="${m.iconUrl != null and !m.iconUrl.isEmpty()}"
+                     th:src="${m.iconUrl}"
+                     th:alt="${m.name}">
+                <span class="monster-name" th:text="${m.name}">Name</span>
+                <div class="monster-elements"
+                     th:if="${m.elementWeaknesses != null and !m.elementWeaknesses.isEmpty()}">
+                    <th:block th:each="entry : ${#strings.arraySplit(m.elementWeaknesses, ',')}">
+                        <th:block th:with="parts=${#strings.arraySplit(entry, ':')}">
+                            <span th:class="'el-badge el-' + ${parts[0]}"
+                                  th:text="${parts[0]} + ' ' + ${parts[1]}">el</span>
+                        </th:block>
+                    </th:block>
+                </div>
+            </a>
+        </div>
+
+        <div th:if="${monsters.isEmpty()}" class="empty-state">
+            <div class="empty-icon">🐾</div>
+            <p th:if="${query != null}">No monsters found for "<span th:text="${query}"></span>".</p>
+            <p th:if="${query == null}">No monsters cached yet. Click Refresh to load.</p>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+</body>
+</html>
